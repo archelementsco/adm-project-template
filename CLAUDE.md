@@ -26,6 +26,21 @@ claude plugin install adm@archelements --scope project
 3. `docs/architecture-repository/architecture-capability/architecture-principles.md`, or the principles line in README for Small projects.
 4. `docs/architecture-repository/governance-log/statement-of-architecture-work.md` once Phase A has run (Medium and Large).
 5. Accepted ADRs in `docs/architecture-repository/governance-log/decision-log/`. Never contradict one. If new information challenges it, raise `/adm:change`.
+6. The `## Code review guardrails` section at the end of this file. Every rule there applies to new code.
+
+Read these when the work touches them:
+
+- `docs/architecture-repository/solutions-landscape/permissions-register.md` whenever a permission, scope, role, or data store changes.
+- `docs/setup.md` in the first session on a machine, and when something in the environment changes.
+- `docs/architecture-repository/architecture-metamodel/glossary.md` before using a TOGAF term in a document.
+
+## Roles
+
+| Who | Does | Never does |
+| --- | --- | --- |
+| Architect | Decides and approves: tailoring, principles, ADRs, phase reviews, each task before commit, each merge. Writes the glossary definitions. Runs every sign in, deploy to a protected environment, and install on a shared site. Holds every credential | Lets Claude see a credential |
+| Claude | Plans each task, writes code, tests, and docs, runs the checks, drafts ADRs, and runs the review commands | Commits before approval, deploys outside `.claude/allow-apply`, merges, writes a TOGAF definition, or copies text from the TOGAF Standard |
+| CI | Runs lint, type check, tests, builds, and dependency audits on every push and pull request | Deploys from a pull request or needs secrets to check code |
 
 ## The tailored ADM
 
@@ -41,6 +56,7 @@ The Preliminary Phase sets the tier (Small, Medium, or Large) and which phases a
 | G Implementation Governance | `/adm:contract`, `/adm:build`, `/adm:infra`, `/adm:pipeline`, `/adm:compliance`, `/adm:release`, `/adm:handoff` | `/adm:gate G` |
 | H Change Management | `/adm:change` | per change |
 | Requirements Management | `/adm:requirements` | continuous |
+| Reviews, any phase with code | `/adm:architecture-check` at every phase review that covers code, `/adm:code-review` every few stories | read only reports |
 
 No code until the tier's artifacts through Phase D exist and the architect has approved them.
 
@@ -63,6 +79,13 @@ Read `project_kinds` in tailored-adm.md.
 - **portfolio:** assume a hiring manager reads this repo. README leads with the problem, the architecture, and how to run it. Synthetic data only.
 - **togaf-practice:** each artifact names the ADM phase and the TOGAF 10 concept it demonstrates.
 
+## Source discipline
+
+TOGAF is a registered trademark of The Open Group, used here only as a descriptive reference.
+
+1. Never reproduce text from the TOGAF Standard anywhere in this repo.
+2. Never write, complete, or reword a TOGAF definition. Each entry in `architecture-metamodel/glossary.md` stays `TODO(developer)` until the architect writes it. Use the terms. Do not define them.
+
 ## Money, autonomy, and safety
 
 A project that moves money, trades, or runs unattended defines these NFRs before any code: hard limits enforced in code, a kill switch that needs no deploy, logging that can reconstruct every action, a paper or sandbox mode before live, and credentials only in Key Vault or Actions secrets with the narrowest scope. Claude helps write and review this code. Claude never places trades, moves money, or enters credentials.
@@ -81,13 +104,22 @@ When you report a task done, show the commands you ran and their output. A claim
 - Never apply or deploy to an environment not listed in `.claude/allow-apply`. Production is never allowed. A hook enforces this.
 - Never edit `.claude/allow-apply`, `.claude/settings.json`, or `scripts/check.sh`. Propose changes to `scripts/check.sh` and the architect applies them. Never set `reviews_approved`, `contract_status`, `selection_status`, or `override` without the architect's explicit decision in the conversation.
 - Never push to `main` directly. Never force push. Never merge a pull request.
-- Never commit secrets, client data, or PII. Synthetic test data only.
+- Never commit secrets, client data, or PII. Synthetic test data only. Never use a real company's content, people, or standards as sample data.
+- Never ask for, accept, or display a credential in chat. The architect runs every sign in.
+- Never commit until the architect approves the task. Show the diff summary and the check output, then ask.
+- Never add a dependency without saying why, what it replaces, and its license and maintenance state.
+- Never edit an accepted ADR. Supersede it with a new ADR. The only allowed change to an accepted ADR is its status line, to `superseded by NNNN`. A hook enforces this.
 - Generate small, bounded units. If one change passes roughly 400 lines or crosses more than one building block, stop and propose a split.
 
 ## How to work
 
 - Lead with the recommendation, then the reasoning. Push back and flag risks the architect has not named.
-- Plan before code. Each story gets a plan the architect reviews against the architecture before any code is written.
+- Plan before code. Each story gets a plan the architect reviews against the architecture before any code is written. The plan names the files to touch and the platform docs you checked.
+- Never rely on memory for a platform API, module, scope, limit, or CLI flag. Look it up first through the platform's documentation MCP server, or its official docs when there is none. `docs/setup.md` lists the servers for this project.
+- If current platform docs contradict this file, or a task grows past its scope, stop and say so. Do not work around it.
+- If a choice would bend a principle or an accepted ADR, stop, cite it by name, and draft an ADR with `/adm:define adr "title"`. The architect decides.
+- Tools enforce what they can. When a rule here could be checked by a lint rule, a test, a CI step, or a hook, propose the story that adds it.
+- Review commands (`/adm:gate`, `/adm:compliance`, `/adm:architecture-check`, `/adm:code-review`) are read only except for the report files they are told to write. Report, then fix after the architect decides.
 - Use TOGAF terms precisely: baseline, target, gap, building block, work package, Transition Architecture, compliance level.
 - After any phase deliverable, update adm-status.md and the requirements register.
 - Write prose in active voice, plain language, no semicolons or dash characters.
@@ -99,3 +131,9 @@ The architect's personal preferences go in `CLAUDE.local.md`, which is gitignore
 ## Test command
 
 TODO. Set in Phase D, for example `npm test`.
+
+## Code review guardrails
+
+Rules added by `/adm:code-review`, one per structural finding, each tagged with its finding ID and date. Every rule here applies to all new code. Each one also gets a story to enforce it with a tool.
+
+<!-- guardrails start here -->

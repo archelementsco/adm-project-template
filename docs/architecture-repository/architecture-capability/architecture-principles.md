@@ -1,6 +1,8 @@
 # Architecture Principles
 
-Default principles for Arch Elements engagements, in the TOGAF format of name, statement, rationale, and implications. During the Preliminary Phase, adopt client principles first and keep these only where the client has none.
+Default principles for Arch Elements engagements, in the format of name, statement, rationale, and implications. During the Preliminary Phase, adopt client principles first and keep these only where the client has none. Eight to ten principles is the target.
+
+Write each Implication as a rule someone can check: name what to look for and where. `/adm:architecture-check` takes the Implications one by one and gives each principle a verdict. A CLAUDE.md rule that applies a principle names it, for example "(PRN-06 Secure by design)".
 
 ## PRN-01 Reuse before buy before build
 
@@ -49,3 +51,23 @@ Default principles for Arch Elements engagements, in the TOGAF format of name, s
 - Statement: Governance is lightweight, outcome focused, and scaled to the risk of the change.
 - Rationale: Governance that slows delivery without reducing risk gets bypassed.
 - Implications: Tailored ADM, short deliverables, and change classification in Phase H.
+
+## PRN-09 Enforced, not assumed
+
+- Statement: A rule a tool can check is checked by a tool on every push, not kept by memory or by instructions alone.
+- Rationale: Instructions guide the next session. Tools guard every contributor, including the ones who never read the instructions.
+- Implications: Each CLAUDE.md rule or code review guardrail that a lint rule, test, CI step, or hook could hold gets a story to add that check. Boundary rules between layers and building blocks are lint rules with fixture tests that prove they fire. A test run that finds no tests fails. `/adm:architecture-check` lists rules still kept only by convention.
+
+## PRN-10 Humans decide
+
+- Statement: The architect, or the client approver named in tailored-adm.md, makes every architecture, approval, and release decision. Claude drafts, recommends, and checks.
+- Rationale: Accountability for a decision stays with a person who can be asked about it.
+- Implications: Claude never sets an approval, review, contract, or compliance decision without the architect's explicit answer in the conversation. Claude never writes a TOGAF definition in the glossary. Accepted ADRs change only through a new ADR the architect accepts. Every task waits for approval before commit.
+
+## Self assessment
+
+Fill this in at `/adm:gate P` and again at `/adm:gate G`. One line per principle: how well the project honors it today, the evidence, and the weakest spot. Be honest. A principle the project cannot honor is a candidate for an ADR or for removal.
+
+| Principle | Honored today | Evidence | Weakest spot |
+| --- | --- | --- | --- |
+| PRN-01 | TODO | | |

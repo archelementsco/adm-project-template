@@ -70,6 +70,11 @@ Decided in the Preliminary Phase by `/adm:preliminary` or `/adm:lean-start`, usi
 | Release record | G | TODO | |
 | Change log and Change Requests | H | TODO | |
 | Runbook and handoff pack | G | TODO | |
+| Glossary, definitions by the architect | P | TODO | |
+| Setup guide with verify commands | P | TODO | |
+| Permissions register | C, D, G | TODO | |
+| Architecture checks | G | TODO | |
+| Code reviews with guardrails | G | TODO | |
 
 ## Phase reviews
 

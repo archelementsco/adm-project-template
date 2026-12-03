@@ -36,5 +36,6 @@ Keep the kit current with `claude plugin update adm@archelements`, or turn on au
 Before real work:
 
 - [ ] Run `scripts/protect-main.sh` once after the first push. It requires a pull request and passing CI for `main`, and applies to admins too
+- [ ] Fill in `docs/setup.md` for this project's toolchain and platform documentation servers, and run each verify command
 - [ ] Open Claude Code in a shell that holds dev scoped cloud credentials only
 - [ ] For client work, confirm this repo is private and holds only this client's work
