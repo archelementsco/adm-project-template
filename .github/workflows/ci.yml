@@ -1,0 +1,32 @@
+name: ci
+on:
+  push:
+    branches: [main]
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Skip until the project has a package.json
+        id: node
+        run: |
+          if [ -f package.json ]; then echo "present=true" >> "$GITHUB_OUTPUT"; else echo "No package.json yet. Nothing to build."; fi
+      - uses: actions/setup-node@v4
+        if: steps.node.outputs.present == 'true'
+        with:
+          node-version: 22
+          cache: npm
+      - if: steps.node.outputs.present == 'true'
+        run: npm ci
+      - name: Lint
+        if: steps.node.outputs.present == 'true'
+        run: npm run lint --if-present
+      - name: TypeScript strict check
+        if: steps.node.outputs.present == 'true'
+        run: npx --no-install tsc --noEmit
+      - name: Test
+        if: steps.node.outputs.present == 'true'
+        run: npm test --if-present

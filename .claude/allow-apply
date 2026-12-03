@@ -1,0 +1,3 @@
+# Environments Claude may apply or deploy to, one per line.
+# prod is ignored even if listed. Remove dev to make every apply go through you.
+dev

@@ -1,0 +1,14 @@
+.env
+.env.*
+!.env.example
+*.tfstate
+*.tfstate.backup
+.terraform/
+tfplan
+*.pem
+*.key
+node_modules/
+bin/
+obj/
+.claude/settings.local.json
+dist/

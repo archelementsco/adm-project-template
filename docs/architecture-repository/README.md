@@ -1,0 +1,16 @@
+# Architecture Repository
+
+Structured after the TOGAF 10 Architecture Repository. Everything here is markdown so it diffs and reviews in git.
+
+| Folder | TOGAF component | What lives here |
+| --- | --- | --- |
+| `architecture-metamodel/` | Architecture Metamodel | The tailored content metamodel and ID conventions |
+| `architecture-capability/` | Architecture Capability | Tailored ADM, Architecture Principles, governance and phase review criteria |
+| `architecture-landscape/` | Architecture Landscape | Architecture Vision, Architecture Definition Document, Architecture Roadmap, Implementation and Migration Plan |
+| `standards-information-base/` | Standards Information Base | Cloud adapters, engineering standards, client mandated standards |
+| `reference-library/` | Reference Library | Templates: ADR, change request, compliance assessment, building block |
+| `governance-log/` | Governance Log | Request for Architecture Work, Statement of Architecture Work, Architecture Contract, ADRs, phase reviews, compliance assessments, change requests, ADM status |
+| `architecture-requirements-repository/` | Architecture Requirements Repository | Requirements register and Architecture Requirements Specification |
+| `solutions-landscape/` | Solutions Landscape | Building block catalog (ABBs and SBBs), deployed solution inventory |
+
+API contracts live at the repo root in `contracts/` so engineering tooling finds them. The Architecture Requirements Specification references them.

@@ -1,0 +1,21 @@
+{
+  "extraKnownMarketplaces": {
+    "archelements": {
+      "source": { "source": "github", "repo": "archelementsco/adm-kit" }
+    }
+  },
+  "enabledPlugins": {
+    "adm@archelements": true
+  },
+  "permissions": {
+    "deny": [
+      "Read(./.env)",
+      "Read(./.env.*)",
+      "Read(./**/*.tfstate)",
+      "Read(./**/*.pem)",
+      "Read(./**/*.key)",
+      "Edit(./.claude/allow-apply)",
+      "Edit(./.claude/settings.json)"
+    ]
+  }
+}

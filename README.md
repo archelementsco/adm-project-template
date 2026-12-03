@@ -1,0 +1,40 @@
+# Project name
+
+> Replace this section. For a portfolio repo, lead with the problem, the architecture, and how to run it. For Small projects, `/adm:lean-start` writes the Principles, Vision, Requirements, and Stack sections here.
+
+## Problem
+
+TODO
+
+## Architecture
+
+TODO. Link the Architecture Vision and the Architecture Definition Document in `docs/architecture-repository/architecture-landscape/` once they exist.
+
+## How to run
+
+TODO
+
+---
+
+## Working in this repo with Claude Code
+
+This repo was created from [adm-project-template](https://github.com/archelementsco/adm-project-template) and uses the [Arch Elements ADM kit](https://github.com/archelementsco/adm-kit), a tailored TOGAF 10 ADM plugin.
+
+First time on a machine, from this folder:
+
+1. Start `claude` and accept the trust prompt. That registers the `archelements` marketplace for this repo.
+2. Install the plugin for this project:
+
+   ```bash
+   claude plugin install adm@archelements --scope project
+   ```
+
+3. Run `/adm:lean-start` for Small work, or `/adm:preliminary` for everything else.
+
+Keep the kit current with `claude plugin update adm@archelements`, or turn on auto update for the `archelements` marketplace under `/plugin`.
+
+Before real work:
+
+- [ ] Turn on branch protection for `main` with a required pull request review
+- [ ] Open Claude Code in a shell that holds dev scoped cloud credentials only
+- [ ] For client work, confirm this repo is private and holds only this client's work
