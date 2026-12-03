@@ -4,7 +4,7 @@ Structured after the TOGAF 10 Architecture Repository. Everything here is markdo
 
 | Folder | TOGAF component | What lives here |
 | --- | --- | --- |
-| `architecture-metamodel/` | Architecture Metamodel | The tailored content metamodel, ID conventions, and the glossary the architect writes |
+| `architecture-metamodel/` | Architecture Metamodel | The tailored content metamodel, ID conventions, and the glossary |
 | `architecture-capability/` | Architecture Capability | Tailored ADM, Architecture Principles, governance and phase review criteria |
 | `architecture-landscape/` | Architecture Landscape | Architecture Vision, Architecture Definition Document, Architecture Roadmap, Implementation and Migration Plan |
 | `standards-information-base/` | Standards Information Base | Cloud adapters, engineering standards, client mandated standards |

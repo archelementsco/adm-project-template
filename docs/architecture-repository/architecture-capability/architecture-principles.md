@@ -62,7 +62,7 @@ Write each Implication as a rule someone can check: name what to look for and wh
 
 - Statement: The architect, or the client approver named in tailored-adm.md, makes every architecture, approval, and release decision. Claude drafts, recommends, and checks.
 - Rationale: Accountability for a decision stays with a person who can be asked about it.
-- Implications: Claude never sets an approval, review, contract, or compliance decision without the architect's explicit answer in the conversation. Claude never writes a TOGAF definition in the glossary. Accepted ADRs change only through a new ADR the architect accepts. Every task waits for approval before commit.
+- Implications: Claude never sets an approval, review, contract, or compliance decision without the architect's explicit answer in the conversation. Accepted ADRs change only through a new ADR the architect accepts. Every task waits for approval before commit.
 
 ## Self assessment
 
