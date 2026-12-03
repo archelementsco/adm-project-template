@@ -74,10 +74,12 @@ A project that moves money, trades, or runs unattended defines these NFRs before
 3. No secrets in code or history.
 4. Docs and this file updated if the task changed architecture.
 
+When you report a task done, show the commands you ran and their output. A claim that tests pass is not evidence. A Stop hook runs `scripts/check.sh` whenever you end a turn and sends you back to work if it fails.
+
 ## Hard limits
 
 - Never apply or deploy to an environment not listed in `.claude/allow-apply`. Production is never allowed. A hook enforces this.
-- Never edit `.claude/allow-apply` or `.claude/settings.json`. Never set `reviews_approved`, `contract_status`, `selection_status`, or `override` without the architect's explicit decision in the conversation.
+- Never edit `.claude/allow-apply`, `.claude/settings.json`, or `scripts/check.sh`. Propose changes to `scripts/check.sh` and the architect applies them. Never set `reviews_approved`, `contract_status`, `selection_status`, or `override` without the architect's explicit decision in the conversation.
 - Never push to `main` directly. Never force push. Never merge a pull request.
 - Never commit secrets, client data, or PII. Synthetic test data only.
 - Generate small, bounded units. If one change passes roughly 400 lines or crosses more than one building block, stop and propose a split.
@@ -89,6 +91,10 @@ A project that moves money, trades, or runs unattended defines these NFRs before
 - Use TOGAF terms precisely: baseline, target, gap, building block, work package, Transition Architecture, compliance level.
 - After any phase deliverable, update adm-status.md and the requirements register.
 - Write prose in active voice, plain language, no semicolons or dash characters.
+
+## Personal preferences
+
+The architect's personal preferences go in `CLAUDE.local.md`, which is gitignored. Keep this file for rules every session needs.
 
 ## Test command
 

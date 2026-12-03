@@ -11,4 +11,5 @@ node_modules/
 bin/
 obj/
 .claude/settings.local.json
+CLAUDE.local.md
 dist/
