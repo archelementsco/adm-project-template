@@ -57,7 +57,7 @@ The Preliminary Phase sets the tier (Small, Medium, or Large) and which phases a
 | G Implementation Governance | `/adm:contract`, `/adm:build`, `/adm:infra`, `/adm:pipeline`, `/adm:compliance`, `/adm:release`, `/adm:handoff` | `/adm:gate G` |
 | H Change Management | `/adm:change` | per change |
 | Requirements Management | `/adm:requirements` | continuous |
-| Reviews, any phase with code | `/adm:architecture-check` at every phase review that covers code, `/adm:code-review` every few stories | read only reports |
+| Reviews, any phase with code | `/adm:code-review staged` before every commit, `/adm:architecture-check since origin/main` before every push, both in full at every phase review that covers code and every few stories | read only reports |
 
 No code until the tier's artifacts through Phase D exist and the architect has approved them.
 
@@ -98,6 +98,7 @@ A project that moves money, trades, or runs unattended defines these NFRs before
 3. No secrets in code or history.
 4. Docs and this file updated if the task changed architecture.
 5. The feature doc in `docs/features/` created or extended to explain how the code now achieves the feature, in the same commit (Small: the "How it works" note under the requirement in README).
+6. Every finding from `/adm:code-review staged` and `/adm:architecture-check since origin/main` fixed, or ignored by the architect with the reason in the PR body.
 
 When you report a task done, show the commands you ran and their output. A claim that tests pass is not evidence. A Stop hook runs `scripts/check.sh` whenever you end a turn and sends you back to work if it fails.
 
@@ -109,6 +110,7 @@ When you report a task done, show the commands you ran and their output. A claim
 - Never commit secrets, client data, or PII. Synthetic test data only. Never use a real company's content, people, or standards as sample data.
 - Never ask for, accept, or display a credential in chat. The architect runs every sign in.
 - Never commit until the architect approves the task. Show the diff summary and the check output, then ask.
+- Never commit before `/adm:code-review staged` has run on the staged changes, and never push before `/adm:architecture-check since origin/main` has run. Fix each finding, or ask the architect with AskUserQuestion: Fix, Ignore with reason, or Discuss. Only the architect can choose to ignore a finding. List each ignored finding and its reason in the PR body.
 - Never add a dependency without saying why, what it replaces, and its license and maintenance state.
 - Never edit an accepted ADR. Supersede it with a new ADR. The only allowed change to an accepted ADR is its status line, to `superseded by NNNN`. A hook enforces this.
 - Generate small, bounded units. If one change passes roughly 400 lines or crosses more than one building block, stop and propose a split.
