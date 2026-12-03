@@ -33,6 +33,8 @@ First time on a machine, from this folder:
 
 Keep the kit current with `claude plugin update adm@archelements`, or turn on auto update for the `archelements` marketplace under `/plugin`.
 
+Changes to the template itself do not reach this repo on their own. To bring them in, run `scripts/sync-template.sh` on a clean branch. It applies the template's changes since the last sync as a 3-way merge, lists any conflicts, records the template commit in `.template-base`, and never commits. On the first sync it guesses the template commit this repo was created from. Pass `--base <sha>` to set it yourself.
+
 Before real work:
 
 - [ ] Run `scripts/protect-main.sh` once after the first push. It requires a pull request and passing CI for `main`, and applies to admins too
