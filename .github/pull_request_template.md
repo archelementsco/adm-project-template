@@ -16,6 +16,7 @@ Requirements covered (REQ IDs):
 - [ ] No secrets, client data, or real personal data in code, fixtures, or history
 - [ ] Lint, TypeScript strict, and tests pass in GitHub Actions
 - [ ] Docs and CLAUDE.md updated if this changed the architecture
+- [ ] Feature doc created or extended in `docs/features/` to explain how the code achieves the feature (Small: How it works note in README). Link:
 - [ ] Change stays a small, bounded unit, or the split was agreed
 - [ ] Follows every rule in the CLAUDE.md Code review guardrails section
 - [ ] Each new dependency is named with why it is needed

@@ -32,6 +32,7 @@ Read these when the work touches them:
 
 - `docs/architecture-repository/solutions-landscape/permissions-register.md` whenever a permission, scope, role, or data store changes.
 - `docs/setup.md` in the first session on a machine, and when something in the environment changes.
+- The feature doc in `docs/features/` before changing any code that feature uses.
 - `docs/architecture-repository/architecture-metamodel/glossary.md` before using a TOGAF term in a document.
 
 ## Roles
@@ -96,6 +97,7 @@ A project that moves money, trades, or runs unattended defines these NFRs before
 2. Lint and TypeScript strict checks pass.
 3. No secrets in code or history.
 4. Docs and this file updated if the task changed architecture.
+5. The feature doc in `docs/features/` created or extended to explain how the code now achieves the feature, in the same commit (Small: the "How it works" note under the requirement in README).
 
 When you report a task done, show the commands you ran and their output. A claim that tests pass is not evidence. A Stop hook runs `scripts/check.sh` whenever you end a turn and sends you back to work if it fails.
 

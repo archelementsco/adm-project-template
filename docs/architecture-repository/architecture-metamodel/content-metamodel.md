@@ -11,6 +11,7 @@ flowchart LR
   gap[Gap] --> wp[Work Package]
   sbb --> wp
   wp --> story[Story]
+  feature[Feature] --> story
   story --> test[Test]
   req --> test
 ```
@@ -28,6 +29,7 @@ flowchart LR
 | SBB | `SBB` | SBB-07a | Building block catalog |
 | Transition Architecture | `TA` | TA-1 | Architecture Roadmap |
 | Work package | `WP` | WP-03 | Implementation and Migration Plan |
+| Feature | `FEAT` | FEAT-02 | Features table in the Implementation and Migration Plan, doc in `docs/features/` |
 | Story and task | `STORY`, `TASK` | STORY-03.2, TASK-03.2.1 | Implementation and Migration Plan |
 | Decision | `ADR` | ADR-0004 | Decision log |
 | Change request | `CR` | CR-005 | Change requests |

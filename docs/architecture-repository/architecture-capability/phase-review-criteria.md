@@ -58,6 +58,7 @@
 - Implementation and Migration Plan has stories with story level AC in Given, When, Then form
 - Every task has task level AC that a test or command can verify
 - Every non functional requirement maps to at least one story
+- Every story names one feature, and the Features table lists each feature with its stories and requirements
 - Platform work (environments, pipeline, observability) is in the plan and early
 - Architecture Roadmap finalized
 
@@ -74,6 +75,7 @@
 - No accepted ADR was edited after acceptance, except to mark it superseded
 - Every structural finding from `/adm:code-review` has a guardrail in CLAUDE.md and a story to enforce it, done or planned
 - Principles self assessment updated
+- Every built feature has a feature doc in `docs/features/` that matches the code, listed in the index (Small: a "How it works" note under each built requirement)
 
 ## Compliance levels for /adm:compliance
 
