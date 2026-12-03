@@ -19,7 +19,7 @@
 - For Small: README has the principles line, vision paragraph, requirements checklist with acceptance criteria, and stack line
 - Principles have checkable Implications and a first self assessment (Large), or the README principles line names how each one is checked (Small and Medium)
 - `docs/setup.md` lists the toolchain, Claude Code tooling, and platform documentation servers, each with a verify command
-- Glossary present. Every definition is the architect's own or still `TODO(developer)`. No text from the TOGAF Standard anywhere in the repo
+- Glossary present and covers the TOGAF terms the project's documents use. No text from the TOGAF Standard anywhere in the repo
 
 ## A Architecture Vision
 
