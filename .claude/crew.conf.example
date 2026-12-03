@@ -1,0 +1,16 @@
+# Crew settings for this project (WO-001). Copy this file to .claude/crew.conf and fill it in.
+# Only the architect edits crew.conf. Claude cannot change it.
+# One key=value per line. Lines starting with # are comments. The crew reads this file and never runs it.
+
+# Your GitHub login. The crew takes a story only when this login applied its crew:ready label. Required.
+architect_login=
+
+# How many engineers run at once. Default 3.
+size=3
+
+# Model for the engineers. Default sonnet. The kit's reviewer subagents keep their own model.
+model=sonnet
+
+# Extra tools engineers may use, added to scripts/crew-allowed-tools.txt. Comma separated. Default none.
+# Example: extra_allowed_tools=Bash(npm run e2e *),Bash(npx playwright test *)
+extra_allowed_tools=
