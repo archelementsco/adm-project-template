@@ -75,6 +75,7 @@ Decided in the Preliminary Phase by `/adm:preliminary` or `/adm:lean-start`, usi
 | Permissions register | C, D, G | TODO | |
 | Architecture checks | G | TODO | |
 | Code reviews with guardrails | G | TODO | |
+| Feature docs, one per feature | F, G | TODO | Small: How it works note per README requirement |
 
 ## Phase reviews
 

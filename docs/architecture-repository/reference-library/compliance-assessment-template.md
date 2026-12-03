@@ -15,6 +15,7 @@
 | Requirements | Every REQ traced to this WP verified | | |
 | Story AC | Every story and task AC has passing evidence | | |
 | Security | No high findings open | | |
+| Feature docs | Each feature this WP touched has a doc in `docs/features/` that explains how the code achieves it and names only files that exist | | |
 | Standards | Standards Information Base followed | | |
 
 ## Features implemented but not specified
