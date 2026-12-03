@@ -38,8 +38,8 @@ Read these when the work touches them:
 
 | Who | Does | Never does |
 | --- | --- | --- |
-| Architect | Decides and approves: tailoring, principles, ADRs, phase reviews, each task before commit, each merge. Writes the glossary definitions. Runs every sign in, deploy to a protected environment, and install on a shared site. Holds every credential | Lets Claude see a credential |
-| Claude | Plans each task, writes code, tests, and docs, runs the checks, drafts ADRs, and runs the review commands | Commits before approval, deploys outside `.claude/allow-apply`, merges, writes a TOGAF definition, or copies text from the TOGAF Standard |
+| Architect | Decides and approves: tailoring, principles, ADRs, phase reviews, each task before commit, each merge. Runs every sign in, deploy to a protected environment, and install on a shared site. Holds every credential | Lets Claude see a credential |
+| Claude | Plans each task, writes code, tests, and docs, runs the checks, drafts ADRs, keeps the glossary current, and runs the review commands | Commits before approval, deploys outside `.claude/allow-apply`, merges, or copies text from the TOGAF Standard |
 | CI | Runs lint, type check, tests, builds, and dependency audits on every push and pull request | Deploys from a pull request or needs secrets to check code |
 
 ## The tailored ADM
@@ -84,7 +84,7 @@ Read `project_kinds` in tailored-adm.md.
 TOGAF is a registered trademark of The Open Group, used here only as a descriptive reference.
 
 1. Never reproduce text from the TOGAF Standard anywhere in this repo.
-2. Never write, complete, or reword a TOGAF definition. Each entry in `architecture-metamodel/glossary.md` stays `TODO(developer)` until the architect writes it. Use the terms. Do not define them.
+2. Write TOGAF definitions in your own plain words, never quoted or closely paraphrased from the standard. Keep `architecture-metamodel/glossary.md` current: add a term when the project starts using it.
 
 ## Money, autonomy, and safety
 
