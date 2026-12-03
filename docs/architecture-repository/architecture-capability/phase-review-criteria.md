@@ -17,6 +17,9 @@
 - Standards Information Base holds the client's mandated standards, if any
 - For client work, permission for code and data to flow through Claude is recorded, with the zero data retention position
 - For Small: README has the principles line, vision paragraph, requirements checklist with acceptance criteria, and stack line
+- Principles have checkable Implications and a first self assessment (Large), or the README principles line names how each one is checked (Small and Medium)
+- `docs/setup.md` lists the toolchain, Claude Code tooling, and platform documentation servers, each with a verify command
+- Glossary present. Every definition is the architect's own or still `TODO(developer)`. No text from the TOGAF Standard anywhere in the repo
 
 ## A Architecture Vision
 
@@ -36,7 +39,8 @@
 - Application interfaces have contracts drafted in `contracts/`
 - Technology target follows the cloud adapter, or departures have ADRs
 - Architecture Requirements Specification has measurable non functional requirements with verification methods
-- One ADR per significant decision
+- One ADR per significant decision, each naming the principles it serves or strains and when to revisit it
+- Every permission, scope, role, and data store in the target has a row and a reason in the permissions register
 - Security reviewer finds no high findings open
 - Cost estimate per environment with assumptions
 
@@ -65,6 +69,11 @@
 - Environments deployed through the pipeline with no manual steps
 - Runbook and handoff pack complete
 - Solutions Landscape updated with deployed SBBs
+- `scripts/check.sh` passes for the tier, with the output in the review
+- The latest `/adm:architecture-check` is no older than the last merged work package and has no Violated or Strained, unrecorded verdict open without an approved route
+- No accepted ADR was edited after acceptance, except to mark it superseded
+- Every structural finding from `/adm:code-review` has a guardrail in CLAUDE.md and a story to enforce it, done or planned
+- Principles self assessment updated
 
 ## Compliance levels for /adm:compliance
 

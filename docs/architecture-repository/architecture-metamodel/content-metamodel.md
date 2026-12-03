@@ -31,3 +31,5 @@ flowchart LR
 | Story and task | `STORY`, `TASK` | STORY-03.2, TASK-03.2.1 | Implementation and Migration Plan |
 | Decision | `ADR` | ADR-0004 | Decision log |
 | Change request | `CR` | CR-005 | Change requests |
+| Permission | `PRM` | PRM-03 | Permissions register |
+| Code review finding | `R<n>-<nn>` | R2-04 | `docs/code-review/` reports |

@@ -17,6 +17,10 @@ Requirements covered (REQ IDs):
 - [ ] Lint, TypeScript strict, and tests pass in GitHub Actions
 - [ ] Docs and CLAUDE.md updated if this changed the architecture
 - [ ] Change stays a small, bounded unit, or the split was agreed
+- [ ] Follows every rule in the CLAUDE.md Code review guardrails section
+- [ ] Each new dependency is named with why it is needed
+- [ ] Each new or wider permission or data store has a row in the permissions register
+- [ ] No accepted ADR edited, except to mark it superseded
 
 ## Reviewer subagent verdict
 
