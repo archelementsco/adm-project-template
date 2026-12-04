@@ -19,7 +19,16 @@
       "Read(./**/*.key)",
       "Edit(./.claude/allow-apply)",
       "Edit(./.claude/settings.json)",
-      "Edit(./scripts/check.sh)"
+      "Edit(./scripts/check.sh)",
+      "Edit(./.claude/crew.conf)",
+      "Edit(./.claude/crew.conf.*)",
+      "Edit(./.claude/crew/**)",
+      "Edit(./.claude/worktrees/**)",
+      "Edit(./scripts/crew.sh)",
+      "Edit(./scripts/crew-*.sh)",
+      "Edit(./scripts/crew-allowed-tools.txt)",
+      "Edit(./.claude/skills/crew-*/**)",
+      "Edit(./tests/crew/**)"
     ]
   }
 }
