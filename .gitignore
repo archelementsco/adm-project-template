@@ -13,3 +13,5 @@ obj/
 .claude/settings.local.json
 CLAUDE.local.md
 dist/
+.claude/crew/
+.claude/worktrees/
